@@ -1,0 +1,135 @@
+import React from "react";
+import { Box, Container, Typography, Paper } from "@mui/material";
+import VolunteerActivismIcon from "@mui/icons-material/VolunteerActivism";
+import GroupsIcon from "@mui/icons-material/Groups";
+import SecurityIcon from "@mui/icons-material/Security";
+import ShieldIcon from "@mui/icons-material/Shield";
+import Navbar from "../../components/landing/Navbar";
+import Footer from "../../components/landing/Footer";
+
+const PfsFuneral: React.FC = () => {
+  return (
+    <>
+      <Navbar />
+
+      {/* Header */}
+      <Box
+        sx={{
+          pt: 16,
+          pb: 6,
+          textAlign: "center",
+          background: "linear-gradient(135deg,#0f2027,#203a43,#2c5364)",
+          color: "#fff",
+        }}
+      >
+        <Typography variant="h4" fontWeight={800}>
+          Personal Funeral Support (PFS)
+        </Typography>
+        <Typography sx={{ opacity: 0.9, mt: 1 }}>
+          Dignity, compassion & support during difficult times
+        </Typography>
+      </Box>
+
+      {/* Content */}
+      <Box sx={{ backgroundColor: "#eef2f5", py: 6 }}>
+        <Container maxWidth="lg">
+          {/* Intro */}
+          <Paper sx={{ p: 4, mb: 4 }}>
+            <Typography fontWeight={700} gutterBottom>
+              What is PFS Funeral?
+            </Typography>
+            <Typography color="text.secondary">
+              Personal Funeral Support provides immediate financial and logistical
+              assistance to families during the loss of a loved one, ensuring
+              dignity and peace of mind.
+            </Typography>
+          </Paper>
+
+          {/* Features */}
+          <Paper sx={{ p: 4, mb: 4 }}>
+            <Typography fontWeight={700} gutterBottom>
+              Why PFS Funeral Matters
+            </Typography>
+
+            <Box
+              sx={{
+                mt: 3,
+                display: "grid",
+                gridTemplateColumns: {
+                  xs: "1fr",
+                  sm: "1fr 1fr",
+                  md: "1fr 1fr 1fr 1fr",
+                },
+                gap: 3,
+              }}
+            >
+              <Feature
+                icon={<VolunteerActivismIcon fontSize="inherit" />}
+                title="Immediate Support"
+              />
+              <Feature
+                icon={<GroupsIcon fontSize="inherit" />}
+                title="Family Peace"
+              />
+              <Feature
+                icon={<SecurityIcon fontSize="inherit" />}
+                title="Dignified Farewell"
+              />
+              <Feature
+                icon={<ShieldIcon fontSize="inherit" />}
+                title="Secure & Trusted"
+              />
+            </Box>
+          </Paper>
+
+          {/* Eligibility */}
+          <Paper sx={{ p: 4 }}>
+            <Typography fontWeight={700} gutterBottom>
+              Who Can Access Funeral Support?
+            </Typography>
+            <Typography color="text.secondary">
+              Any active member’s family can request PFS Funeral support. Our team
+              handles requests with empathy, confidentiality, and respect.
+            </Typography>
+          </Paper>
+        </Container>
+      </Box>
+
+      <Footer />
+    </>
+  );
+};
+
+const Feature = ({
+  icon,
+  title,
+}: {
+  icon: React.ReactNode;
+  title: string;
+}) => (
+  <Paper
+    sx={{
+      p: 3,
+      minHeight: 170,
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      textAlign: "center",
+      transition: "all 0.35s ease",
+      "&:hover": {
+        transform: "translateY(-8px)",
+        boxShadow: "0 18px 45px rgba(15,32,39,0.25)",
+        background:
+          "linear-gradient(135deg, rgba(15,32,39,0.04), rgba(32,58,67,0.06))",
+      },
+    }}
+  >
+    <Box sx={{ fontSize: 42, color: "#203a43", mb: 1.5 }}>
+      {icon}
+    </Box>
+    <Typography fontWeight={600}>{title}</Typography>
+  </Paper>
+);
+
+export default PfsFuneral;
